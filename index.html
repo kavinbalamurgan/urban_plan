@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIH26116 – Urban Mixed-Use Design Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="sidebar" class="sidebar">
+  <div class="brand"><span class="logo">▦</span><div><b>MixedUse BIM</b><small>SIH26116</small></div></div>
+  <nav id="nav"></nav>
+</aside>
+<div id="scrim" class="scrim"></div>
+<div class="main">
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+    <div class="ptitle">SIH26116</div>
+    <input id="search" type="search" placeholder="Search zones, checks, sprints, team…" aria-label="Search">
+    <span id="date" class="date"></span>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button>
+    <div class="notif"><button id="bellBtn" class="icon-btn" aria-label="Notifications">🔔<i id="bellCount"></i></button><div id="notifPanel" class="panel" hidden></div></div>
+    <div class="user"><span class="avatar">KB</span><span class="uname">Demo user</span></div>
+  </header>
+  <main>
+    <p class="demo-banner">Demo data. No Revit model has been generated or validated by this dashboard; status values are editable placeholders.</p>
+
+    <section id="dashboard" class="view"><h1>Dashboard</h1><div id="cards" class="grid cards"></div>
+      <div class="grid two"><div class="card searchable"><h3>Zone floor area (demo, m²)</h3><div id="barChart" class="bars"></div></div>
+      <div class="card searchable"><h3>Validation status</h3><div class="donut-wrap"><div id="donut" class="donut"></div><p id="donutTxt"></p></div></div></div></section>
+
+    <section id="overview" class="view"><h1>Project Overview</h1>
+      <div class="card searchable"><h3>Urban Mixed-Use Design Challenge</h3><p>Develop a coordinated mixed-use building design that combines residential, commercial, office and parking spaces while meeting safety, accessibility, sustainability and user requirements.</p><p class="muted">Domain: Software Development Process / BIM Design</p></div>
+      <div class="grid three"><div class="card searchable"><h3>Main users</h3><ul><li>Architects and building designers</li><li>Residents and shop owners</li><li>Facility managers</li><li>Project reviewers</li></ul></div>
+      <div class="card searchable"><h3>Inputs</h3><ul><li>Site dimensions</li><li>Floor requirements</li><li>Parking demand</li><li>Design rules</li><li>Environmental data</li></ul></div>
+      <div class="card searchable"><h3>Constraints</h3><ul><li>Site boundaries</li><li>Local building codes</li><li>Safe access</li><li>Parking / EV provisions</li><li>Time and resources</li></ul></div></div>
+      <div class="card searchable"><h3>System flow</h3><div class="flow"><span>Site Requirements</span><i>›</i><span>Revit Design Model</span><i>›</i><span>Validation Review</span><i>›</i><span>Output Drawings</span></div></div>
+      <div class="card searchable"><h3>User needs</h3><div class="chips"><span>Space utilization</span><span>Safety &amp; access</span><span>Sustainability</span><span>Time &amp; cost</span></div></div></section>
+
+    <section id="requirements" class="view"><h1>Site Requirements</h1>
+      <div class="card"><p class="muted">Editable demo inputs. Changes are saved in this browser only (localStorage).</p><div id="reqForm" class="grid form"></div>
+      <div class="actions"><button id="saveReq" class="btn">Save changes</button><button id="resetReq" class="btn ghost">Reset to demo values</button></div></div></section>
+
+    <section id="zones" class="view"><h1>Building Zones</h1><div id="zoneCards" class="grid cards"></div></section>
+
+    <section id="floors" class="view"><h1>Floor Planning</h1>
+      <div class="grid two"><div class="card"><h3>Building section (illustrative, not to scale)</h3><div id="building" class="building"></div></div>
+      <div id="floorInfo" class="card"></div></div></section>
+
+    <section id="parking" class="view"><h1>Parking &amp; EV Provisions</h1>
+      <div class="grid two"><div class="card searchable"><h3>Parking demand (demo)</h3><div id="parkStats"></div></div>
+      <div class="card searchable"><h3>Bay allocation</h3><div id="parkBars" class="hbars"></div><p class="muted">Bays are derived from the editable Site Requirements.</p></div></div></section>
+
+    <section id="sustain" class="view"><h1>Sustainability</h1><p class="muted">Drag sliders to edit demo planning targets.</p><div id="sustainCards" class="grid cards"></div></section>
+
+    <section id="validation" class="view"><h1>Design Validation</h1>
+      <div class="card"><div class="vsum"><b id="vDone"></b><b id="vPend"></b><div class="progress"><div id="vBar"></div></div></div><ul id="checks" class="checks"></ul>
+      <div class="actions"><button id="checkAll" class="btn">Mark all done</button><button id="clearAll" class="btn ghost">Clear all</button></div>
+      <p class="muted">Checks are manual self-assessments. A passing list does not mean a Revit model has been validated.</p></div></section>
+
+    <section id="roadmap" class="view"><h1>Project Roadmap</h1><div id="sprints" class="timeline"></div></section>
+
+    <section id="team" class="view"><h1>Team Members</h1><div id="teamCards" class="grid cards"></div></section>
+
+    <section id="reports" class="view"><h1>Reports &amp; Outputs</h1>
+      <div id="outputs" class="grid cards"></div>
+      <div class="actions"><button id="printBtn" class="btn">Print report</button><button id="dlBtn" class="btn ghost">Download report (.html)</button></div>
+      <div id="report" class="card report"></div></section>
+
+    <section id="settings" class="view"><h1>Settings</h1>
+      <div class="card"><div class="grid form"><label>Project name<input id="setName"></label><label>Current user<input id="setUser"></label></div>
+      <div class="actions"><button id="saveSet" class="btn">Save settings</button><button id="wipe" class="btn danger">Clear all saved data</button></div></div></section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
